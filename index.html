@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Su'Design Portfolio</title>
+    <meta
+      name="description"
+      content="A single-page portfolio homepage."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" id="site-header">
+        <div class="site-header__inner">
+          <nav class="site-nav" aria-label="Primary navigation">
+            <ul class="site-nav__list" id="desktop-nav"></ul>
+          </nav>
+
+        </div>
+      </header>
+
+      <aside class="preview-drawer" id="preview-drawer" aria-hidden="true">
+        <div class="preview-drawer__backdrop" id="preview-backdrop"></div>
+        <div class="preview-drawer__panel">
+          <div class="preview-drawer__top">
+            <p class="preview-drawer__eyebrow">项目详解</p>
+            <button class="primary-button icon-button" id="close-drawer" type="button" aria-label="Close quick view">
+              <span></span>
+            </button>
+          </div>
+          <div class="preview-drawer__body" id="drawer-content"></div>
+        </div>
+      </aside>
+
+      <main>
+        <section class="hero section-theme-light" id="hero" data-theme="light">
+          <div class="hero__media" id="hero-media"></div>
+          <div class="hero__overlay"></div>
+          <h1 class="hero__title" id="hero-title" data-theme="light"></h1>
+          <div class="shell hero__content">
+            <p class="eyebrow" id="hero-eyebrow"></p>
+            <p class="hero__copy" id="hero-copy"></p>
+            <div class="hero__actions">
+              <a class="primary-button" href="#showcase" id="hero-primary"></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="showcase section-theme-dark" id="showcase" data-theme="dark">
+          <div class="showcase__sticky">
+            <ul class="showcase__list" id="showcase-list"></ul>
+          </div>
+        </section>
+
+        <section class="feature-cta section-theme-dark" id="story" data-theme="light">
+          <div class="feature-cta__media" id="story-media" aria-hidden="true">
+            <img class="feature-cta__image" id="story-image" src="./images/story_img/studio.webp" alt="" />
+            <button class="primary-button" id="story-button" type="button"></button>
+          </div>
+          <div class="shell feature-cta__content">
+            <div class="story__heading">
+              <div class="story__intro">
+                <p class="eyebrow" id="story-eyebrow"></p>
+              </div>
+              <h2 class="section-title" id="story-title"></h2>
+            </div>
+            <div class="feature-cta__bottom">
+              <p class="feature-cta__copy" id="story-copy"></p>
+            </div>
+            <div class="feature-cta__controls" aria-label="3D preview controls">
+              <div class="feature-cta__control">
+                <label for="story-control-x">左 / 右</label>
+                <input
+                  id="story-control-x"
+                  type="range"
+                  min="-820"
+                  max="820"
+                  value="0"
+                  step="1"
+                  data-story-control="x"
+                />
+              </div>
+              <div class="feature-cta__control">
+                <label for="story-control-y">上 / 下</label>
+                <input
+                  id="story-control-y"
+                  type="range"
+                  min="-240"
+                  max="240"
+                  value="0"
+                  step="1"
+                  data-story-control="y"
+                />
+              </div>
+              <div class="feature-cta__control">
+                <label for="story-control-z">后 / 前</label>
+                <input
+                  id="story-control-z"
+                  type="range"
+                  min="-320"
+                  max="320"
+                  value="0"
+                  step="1"
+                  data-story-control="z"
+                />
+              </div>
+              <button class="ghost-button ghost-button--light feature-cta__reset" id="story-reset" type="button">
+                重置
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats reveal" id="stats" data-theme="light">
+          <div class="shell">
+            <div class="stats__intro">
+              <p class="eyebrow" id="stats-eyebrow"></p>
+              <h2 class="section-title section-title--wide" id="stats-title"></h2>
+            </div>
+            <div class="stats__grid" id="stats-grid"></div>
+          </div>
+        </section>
+
+        <section class="subscription reveal" id="subscription" data-theme="light">
+          <div class="shell subscription__card">
+            <div class="subscription__intro">
+              <p class="eyebrow subscription__eyebrow" id="subscription-eyebrow"></p>
+            </div>
+            <div class="subscription__visual" id="subscription-items"></div>
+            <div class="subscription__actions">
+              <button class="primary-button" id="subscription-button" type="button"></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="why section-theme-cream reveal" id="why" data-theme="dark">
+          <div class="shell">
+            <div class="why__intro">
+              <p class="eyebrow" id="why-eyebrow"></p>
+              <h2 class="section-title section-title--wide" id="why-title"></h2>
+              <p class="why__copy" id="why-copy"></p>
+              <div class="why__button-row">
+                <button class="primary-button" id="why-button" type="button"></button>
+              </div>
+              <div class="why__chips" id="why-chips"></div>
+            </div>
+            <div class="why__grid" id="why-grid"></div>
+          </div>
+        </section>
+
+        <section class="testimonials section-theme-light" id="testimonials" data-theme="light">
+          <div class="testimonials__media" id="testimonials-media"></div>
+          <div class="shell testimonials__content">
+            <div class="testimonials__nav" role="group" aria-label="评价切换">
+              <button class="testimonial-nav-btn" id="testimonial-prev" type="button" aria-label="上一条">
+                <svg class="testimonial-nav-btn__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15 18l-6-6 6-6"
+                  />
+                </svg>
+              </button>
+              <button class="testimonial-nav-btn" id="testimonial-next" type="button" aria-label="下一条">
+                <svg class="testimonial-nav-btn__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 18l6-6-6-6"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="gallery reveal" id="gallery" data-theme="dark">
+          <div class="gallery__stage" id="gallery-stage"></div>
+          <div class="shell gallery__content">
+            <p class="eyebrow" id="gallery-eyebrow"></p>
+            <h2 class="section-title section-title--wide" id="gallery-title"></h2>
+            <p class="gallery__copy" id="gallery-copy"></p>
+            <a class="primary-button" href="#hero" id="gallery-button"></a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer section-theme-dark reveal" id="footer" data-theme="dark">
+        <div class="shell site-footer__inner">
+          <div class="site-footer__intro">
+            <p class="eyebrow">UI&UX Design Portfolio</p>
+            <h2 class="section-title site-footer__title">
+              Thank you for visiting. Remember to contact me.
+            </h2>
+          </div>
+          <div class="site-footer__links">
+            <ul class="site-footer__nav" id="footer-nav"></ul>
+            <p class="site-footer__copy" id="footer-copy"></p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./main.js" defer></script>
+  </body>
+</html>
