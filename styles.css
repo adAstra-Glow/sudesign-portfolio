@@ -35,8 +35,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family:
-    "SF Pro Display",
-    "SF Pro Text",
+    "Rethink Sans",
     "PingFang SC",
     "Microsoft YaHei",
     "Helvetica Neue",
@@ -99,7 +98,7 @@ a {
   font-size: clamp(2.2rem, 5.2vw, 4.5rem);
   line-height: 1.1;
   letter-spacing: 0em;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .section-title--wide {
@@ -183,8 +182,7 @@ a {
 .primary-button,
 .solid-button,
 .ghost-button:not(.feature-cta__reset),
-.icon-button,
-.showcase-button {
+.icon-button {
   border: 1px solid currentColor;
   border-radius: 999px;
   transition:
@@ -196,8 +194,7 @@ a {
 
 .primary-button,
 .solid-button,
-.ghost-button:not(.feature-cta__reset),
-.showcase-button {
+.ghost-button:not(.feature-cta__reset) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -209,8 +206,7 @@ a {
 .primary-button,
 .solid-button,
 .ghost-button:not(.feature-cta__reset),
-.icon-button,
-.showcase-button {
+.icon-button {
   background: var(--solid-button-bg);
   color: var(--ink);
 }
@@ -218,9 +214,42 @@ a {
 .primary-button:hover,
 .solid-button:hover,
 .ghost-button:not(.feature-cta__reset):hover,
-.showcase-button:hover,
-.icon-button:hover {
+.icon-button:hover,
+.view-more-button:hover {
   transform: translateY(-2px);
+}
+
+/* Shared circular arrow button used by all "查看更多" triggers across sections. */
+.view-more-button {
+  --view-more-button-color: var(--solid-button-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  min-height: 3.25rem;
+  padding: 0;
+  border: 1px solid var(--view-more-button-color);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--view-more-button-color);
+  flex-shrink: 0;
+  transition:
+    transform 0.45s var(--ease-standard),
+    background-color 0.45s var(--ease-standard),
+    color 0.45s var(--ease-standard),
+    border-color 0.45s var(--ease-standard);
+}
+
+/* High-contrast stroke variant for light/cream sections (e.g. #why on #fdf9ec). */
+.view-more-button--dark {
+  --view-more-button-color: var(--ink);
+}
+
+.view-more-button__icon {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .feature-cta__reset {
@@ -238,7 +267,8 @@ a {
     transform 0.45s var(--ease-standard),
     background-color 0.45s var(--ease-standard),
     color 0.45s var(--ease-standard),
-    border-color 0.45s var(--ease-standard);
+    border-color 0.45s var(--ease-standard),
+    opacity 0.45s var(--ease-standard);
 }
 
 .feature-cta__reset:hover {
@@ -359,7 +389,6 @@ a {
   font-size: clamp(2.2rem, 4vw, 3.4rem);
   line-height: 0.92;
   letter-spacing: -0.06em;
-  font-weight: 700;
 }
 
 .preview-drawer__description {
@@ -506,8 +535,8 @@ a {
   box-sizing: border-box;
   margin: 0;
   font-size: var(--hero-title-size, clamp(22rem, 32vw, 30rem));
-  line-height: 0.84;
-  letter-spacing: 0em;
+  line-height: 0.9;
+  letter-spacing: 0.05em;
   font-weight: 800;
   z-index: 36;
   pointer-events: none;
@@ -526,13 +555,6 @@ a {
 .hero__title.hero__title--nav:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
-}
-
-/* Keep compact nav title as 3 fixed lines:
-   UI&UX - / DES / PORTFOLIO */
-.hero__title.hero__title--nav .hero__title-line-group .hero__title-line {
-  display: block;
-  white-space: nowrap;
 }
 
 .hero__title[data-theme="light"] {
@@ -581,13 +603,6 @@ a {
   font-size: 1.1rem;
   line-height: 1.55;
   color: rgba(252, 245, 226, 0.88);
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-top: 2rem;
 }
 
 .showcase {
@@ -652,7 +667,7 @@ a {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 700;
   transform: translateY(var(--topbar-y, 0));
   will-change: transform;
 }
@@ -683,11 +698,11 @@ a {
 .showcase-card__title {
   margin: 0;
   max-width: 12ch;
-  font-size: clamp(2.6rem, 5.8vw, 5rem);
+  font-size: 80px;
   line-height: 1.08;
-  letter-spacing: -0.01em;
+  letter-spacing: 0em;
   font-weight: 700;
-  text-align: center;
+  text-align: left;
 }
 
 .showcase-card__title span {
@@ -733,8 +748,8 @@ a {
 
 .showcase-thumbs__img {
   position: absolute;
-  width: 58%;
-  border-radius: 0.6rem;
+  width: 68%;
+  border-radius: 0.4rem;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14);
   left: 50%;
   top: 50%;
@@ -777,7 +792,7 @@ a {
 
 .showcase-thumbs__hint {
   position: absolute;
-  bottom: -0.6rem;
+  bottom: -2rem;
   left: 50%;
   z-index: 5;
   padding: 0.4rem 1rem;
@@ -802,28 +817,14 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 1.3rem;
+  padding: 2rem;
   border-left: 1px solid var(--line);
-}
-
-.showcase-card__index {
-  font-size: 0.95rem;
-  font-weight: 700;
-  opacity: 0.7;
-  margin-top: 65px
-}
-
-.showcase-card__copy {
-  margin: 0;
-  max-width: 28rem;
-  font-size: 1.05rem;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.8);
 }
 
 .showcase-card__facts {
   display: grid;
   gap: 1rem;
+  margin-top: 250px;
 }
 
 .showcase-card__fact small {
@@ -844,13 +845,7 @@ a {
   display: flex;
   gap: 0.75rem;
   flex-wrap: wrap;
-  margin-top: 0.7rem;
-}
-
-.showcase-button {
-  min-height: 3rem;
-  padding: 0.85rem 1.2rem;
-  font-weight: 700;
+  margin-top: 2rem;
 }
 
 .why {
@@ -932,10 +927,9 @@ a {
 .why-card__icon {
   width: 2.8rem;
   height: 2.8rem;
-  border-radius: 0.9rem;
+  border-radius: 0.6rem;
   display: grid;
   place-items: center;
-  background: var(--card-bg);
   border: 1px solid rgba(28, 28, 28, 0.18);
   font-weight: 800;
 }
@@ -1062,6 +1056,8 @@ a {
   margin: 0;
   width: 100%;
   max-width: none;
+  font-size: 55px;
+  font-weight: 700;
   text-align: center;
   color: rgba(255, 255, 255, 1);
 }
@@ -1080,7 +1076,7 @@ a {
   right: 0;
   bottom: 3rem;
   width: min(12rem, 18vw);
-  padding: 0.5rem;
+  padding: 1rem;
   border-radius: 0.85rem;
   background: rgba(8, 8, 8, 0.44);
   backdrop-filter: blur(18px);
@@ -1100,16 +1096,103 @@ a {
   color: rgba(252, 245, 226, 0.78);
 }
 
-.feature-cta__control input {
+/* Custom range slider so Chromium/Safari don't draw a default grey border around the track. */
+.feature-cta__control input[type="range"] {
+  --story-slider-progress: 50%;
+  --story-slider-track-bg: rgba(255, 255, 255, 0.22);
   width: 100%;
-  accent-color: var(--bg-soft);
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.feature-cta__control input[type="range"]:focus {
+  outline: none;
+}
+
+/* Keep a clear focus ring only when navigating with the keyboard (Tab / arrow keys). */
+.feature-cta__control input[type="range"]:focus-visible {
+  outline: 2px solid rgba(252, 245, 226, 0.85);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+.feature-cta__control input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--bg-soft) 0%,
+    var(--bg-soft) var(--story-slider-progress),
+    var(--story-slider-track-bg) var(--story-slider-progress),
+    var(--story-slider-track-bg) 100%
+  );
+}
+
+.feature-cta__control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  box-shadow: none;
+}
+
+.feature-cta__control input[type="range"]::-moz-range-track {
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--story-slider-track-bg);
+}
+
+.feature-cta__control input[type="range"]::-moz-range-progress {
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg-soft);
+}
+
+.feature-cta__control input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  box-shadow: none;
 }
 
 .feature-cta__reset {
-  justify-self: start;
+  justify-self: end;
+  width: 2.1rem;
+  height: 2.1rem;
   min-height: 2.1rem;
-  padding: 0.45rem 0.75rem;
-  font-size: 0.82rem;
+  padding: 0;
+  border-radius: 50%;
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+
+.feature-cta__reset:hover,
+.feature-cta__reset:active,
+.feature-cta__reset:focus-visible {
+  opacity: 1;
+}
+
+.feature-cta__reset-icon {
+  display: block;
+  width: 1rem;
+  height: 1rem;
 }
 
 .feature-cta__copy,
@@ -1217,10 +1300,10 @@ a {
 
 .stats-card__value {
   margin: 0;
-  font-size: clamp(3rem, 7vw, 4rem);
+  font-size: clamp(3rem, 7vw, 4.8rem);
   line-height: 0.9;
   letter-spacing: 0em;
-  font-weight: 700;
+  font-weight: 680;
   color: #ffffff;
 }
 
@@ -2177,8 +2260,7 @@ a {
     max-width: 8ch;
   }
 
-  .showcase-card__actions,
-  .hero__actions {
+  .showcase-card__actions {
     flex-direction: column;
     align-items: stretch;
   }

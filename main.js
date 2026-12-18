@@ -20,12 +20,9 @@ const content = {
       accent: '#5c1fd5',
       titleAccent: '#FFFAC5',
       bg: '#5c1fd5',
-      title: '智能硬件XR\nvisionpro',
-      description:
-        '基于 Vision Pro 开发的混合现实应用，需要在新硬件和新交互方式下建立清晰、可理解的使用体验。',
+      title: '智能硬件XR visionpro',
       facts: [
-        { label: '关键词', value: '# 智能硬件\n# Vision Pro\n# 混合现实' },
-        { label: '设计难点', value: '· 定义交互控件\n· 操作反馈\n· UI&UX独立负责' }
+        { label: '关键词', value: '# 智能硬件\n# 定义交互控件\n# UI&UX独立负责' }
       ],
       drawerImages: [
         './images/drawer_img/4-1.webp',
@@ -44,12 +41,9 @@ const content = {
       accent: '#21008E',
       titleAccent: '#FFFAC5',
       bg: '#21008E',
-      title: '金融交易\nPC端',
-      description:
-        '原有移动端体验已难以满足高频、复杂操作场景，需要建立适配桌面端的工具型产品体验。',
+      title: '金融交易项目 PC端',
       facts: [
-        { label: '关键词', value: '# PC桌面端\n# win&mac 双系统' },
-        { label: '设计难点', value: '· 多模块多窗口\n· 鼠标交互' }
+        { label: '关键词', value: '# PC桌面端\n# win&mac 双系统\n# 多模块多窗口' }
       ],
       drawerImages: [
         './images/drawer_img/3-1.webp',
@@ -70,12 +64,9 @@ const content = {
       accent: '#414FFF',
       titleAccent: '#FFFAC5',
       bg: '#414FFF',
-      title: '海外版0到1\nAPP',
-      description:
-        '出海产品从0到1遇到的挑战，国际化+本地化策略下，更多以国际化的通用设计形式，满足统一维护。',
+      title: '海外版0到1 APP',
       facts: [
-        { label: '关键词', value: '# 海外APP\n# 组件库搭建\n# 风格定义' },
-        { label: '设计难点', value: '· 多语言适配\n· 极限值场景\n· 统一维护' }
+        { label: '关键词', value: '# 海外APP\n# 组件库搭建\n# 多语言适配' }
       ],
       drawerImages: [
         './images/drawer_img/2-1.webp',
@@ -154,7 +145,7 @@ const content = {
     image: './images/story_img/studio.webp'
   },
   statsIntro: {
-    eyebrow: '主要案例2-APP改版优化'
+    eyebrow: '主要案例2-APP改版优化',
   },
   stats: [
     {
@@ -318,7 +309,7 @@ const content = {
       { label: '项目作品', href: '#story' },
       { label: '关于摄影', href: '#testimonials' }
     ],
-    copy: '© 2026 Portfolio. vibe coding: GPT 5.5/Codex 5.3/Opus 4.7/Sonnet 4.6.'
+    copy: '© vibe coding: Codex 5.6/Opus 4.8/Sonnet 4.7/Cursor.'
   }
 };
 
@@ -388,12 +379,14 @@ const els = {
   drawerContent: document.getElementById('drawer-content'),
   heroSection: document.getElementById('hero'),
   heroMedia: document.getElementById('hero-media'),
+  heroEyebrow: document.getElementById('hero-eyebrow'),
   heroTitle: document.getElementById('hero-title'),
-  heroPrimary: document.getElementById('hero-primary'),
+  heroCopy: document.getElementById('hero-copy'),
   showcaseSection: document.getElementById('showcase'),
   showcaseList: document.getElementById('showcase-list'),
   whyEyebrow: document.getElementById('why-eyebrow'),
   whyTitle: document.getElementById('why-title'),
+  whyCopy: document.getElementById('why-copy'),
   whyChips: document.getElementById('why-chips'),
   whyGrid: document.getElementById('why-grid'),
   whyButton: document.getElementById('why-button'),
@@ -407,6 +400,7 @@ const els = {
   storyControls: document.querySelectorAll('[data-story-control]'),
   storyReset: document.getElementById('story-reset'),
   statsEyebrow: document.getElementById('stats-eyebrow'),
+  statsTitle: document.getElementById('stats-title'),
   statsGrid: document.getElementById('stats-grid'),
   subscriptionSection: document.getElementById('subscription'),
   subscriptionEyebrow: document.getElementById('subscription-eyebrow'),
@@ -417,6 +411,7 @@ const els = {
   testimonialNext: document.getElementById('testimonial-next'),
   galleryEyebrow: document.getElementById('gallery-eyebrow'),
   galleryTitle: document.getElementById('gallery-title'),
+  galleryCopy: document.getElementById('gallery-copy'),
   galleryButton: document.getElementById('gallery-button'),
   galleryStage: document.getElementById('gallery-stage'),
   footerNav: document.getElementById('footer-nav'),
@@ -510,11 +505,48 @@ function renderHeroTitle(textOrLines) {
   state.heroWave.titleChars = [...els.heroTitle.querySelectorAll('.hero__title-char')];
 }
 
+function createViewMoreIconMarkup() {
+  return `
+    <svg
+      class="view-more-button__icon"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M5 12h14"
+      />
+      <path
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="m12 5 7 7-7 7"
+      />
+    </svg>
+  `;
+}
+
+function applyViewMoreButton(button, label) {
+  if (!button) return;
+  button.classList.add('view-more-button');
+  button.classList.remove('primary-button');
+  button.setAttribute('aria-label', label);
+  button.innerHTML = createViewMoreIconMarkup();
+}
+
 function fillText() {
   els.heroMedia.style.backgroundImage = `url("${content.hero.image}")`;
+  els.heroEyebrow.textContent = content.hero.eyebrow;
   renderHeroTitle(content.hero.title);
-  els.heroPrimary.textContent = content.hero.primary.label;
-  els.heroPrimary.href = content.hero.primary.href;
+  els.heroCopy.textContent = content.hero.copy;
 
   els.whyEyebrow.textContent = content.why.eyebrow;
   if (content.why.titleImage) {
@@ -531,25 +563,28 @@ function fillText() {
   } else {
     els.whyTitle.textContent = content.why.title;
   }
+  els.whyCopy.textContent = content.why.copy;
 
-  els.whyButton.textContent = content.why.button.label;
+  applyViewMoreButton(els.whyButton, content.why.button.label);
   els.whyButton.dataset.openDrawer = String(content.why.button.showcaseIndex ?? 0);
 
   els.storyImage.src = content.story.image;
   els.storyEyebrow.textContent = content.story.eyebrow;
   els.storyTitle.textContent = content.story.title;
   els.storyCopy.textContent = content.story.copy;
-  els.storyButton.textContent = content.story.button.label;
+  applyViewMoreButton(els.storyButton, content.story.button.label);
   els.storyButton.dataset.openDrawer = String(content.story.button.showcaseIndex ?? 0);
 
   els.statsEyebrow.textContent = content.statsIntro.eyebrow;
+  els.statsTitle.textContent = content.statsIntro.title;
 
   els.subscriptionEyebrow.textContent = content.subscription.eyebrow;
-  els.subscriptionButton.textContent = content.subscription.button.label;
+  applyViewMoreButton(els.subscriptionButton, content.subscription.button.label);
   els.subscriptionButton.dataset.openDrawer = String(content.subscription.button.showcaseIndex ?? 0);
 
   els.galleryEyebrow.textContent = content.gallery.eyebrow;
   els.galleryTitle.textContent = content.gallery.title;
+  els.galleryCopy.textContent = content.gallery.copy;
   els.galleryButton.textContent = content.gallery.button.label;
   els.galleryButton.href = content.gallery.button.href;
 
@@ -581,27 +616,9 @@ function renderShowcase() {
 
   els.showcaseList.innerHTML = content.showcase
     .map((item, index) => {
-      const rawTitle = String(item.title ?? '').trim();
-      let baseTitle = rawTitle;
-      let accentWord = '';
-      let accentOnNewLine = false;
-
-      if (rawTitle.includes('\n')) {
-        const [firstLine, ...restLines] = rawTitle.split('\n');
-        baseTitle = firstLine.trim();
-        accentWord = restLines.join(' ').trim();
-        accentOnNewLine = Boolean(accentWord);
-      } else {
-        const titleParts = rawTitle.split(/\s+/).filter(Boolean);
-        if (titleParts.length > 1) {
-          accentWord = titleParts.pop();
-          baseTitle = titleParts.join(' ');
-        }
-      }
-
-      const titleMarkup = accentWord
-        ? `${baseTitle}${accentOnNewLine ? '<br />' : ' '}<span>${accentWord}</span>`
-        : baseTitle;
+      const titleParts = item.title.split(' ');
+      const accentWord = titleParts.pop();
+      const baseTitle = titleParts.join(' ');
 
       const facts = item.facts
         .map(
@@ -618,7 +635,7 @@ function renderShowcase() {
         .filter((action) => action.type === 'drawer')
         .map(
           (action) =>
-            `<button class="primary-button showcase-button" type="button" data-showcase-drawer="${index}">${action.label}</button>`
+            `<button class="view-more-button" type="button" data-showcase-drawer="${index}" aria-label="${action.label}">${createViewMoreIconMarkup()}</button>`
         )
         .join('');
 
@@ -653,12 +670,10 @@ function renderShowcase() {
             <div class="showcase-card__topbar">${item.tone}</div>
             <div class="showcase-card__body">
               <div class="showcase-card__lead">
-                <h2 class="showcase-card__title">${titleMarkup}</h2>
                 ${thumbStack}
               </div>
               <div class="showcase-card__meta">
-                <span class="showcase-card__index">${String(index + 1).padStart(2, '0')}/${String(content.showcase.length).padStart(2, '0')}</span>
-                <p class="showcase-card__copy">${item.description}</p>
+                <h2 class="showcase-card__title">${baseTitle} <span>${accentWord}</span></h2>
                 <div class="showcase-card__facts">${facts}</div>
                 <div class="showcase-card__actions">${actions}</div>
               </div>
@@ -732,7 +747,7 @@ function renderStats() {
             ${item.text ? `<p class="stats-card__text">${item.text}</p>` : ''}
             ${
               item.button
-                ? `<button class="primary-button stats-card__button" type="button" data-open-drawer="${item.button.showcaseIndex ?? ''}" data-open-drawer-key="${item.button.drawerKey ?? ''}">${item.button.label}</button>`
+                ? `<button class="view-more-button stats-card__button" type="button" data-open-drawer="${item.button.showcaseIndex ?? ''}" data-open-drawer-key="${item.button.drawerKey ?? ''}" aria-label="${item.button.label}">${createViewMoreIconMarkup()}</button>`
                 : ''
             }
           </div>
@@ -1480,6 +1495,15 @@ function getStory3dDefaultState() {
   };
 }
 
+function updateStoryControlTrackProgress(control) {
+  const min = Number(control.min);
+  const max = Number(control.max);
+  const value = Number(control.value);
+  const span = max - min;
+  const progressPercent = span > 0 ? clampNumber((value - min) / span, 0, 1) * 100 : 0;
+  control.style.setProperty('--story-slider-progress', `${progressPercent}%`);
+}
+
 function syncStory3dControlsWithState() {
   els.storyControls.forEach((control) => {
     const axis = control.dataset.storyControl;
@@ -1490,6 +1514,7 @@ function syncStory3dControlsWithState() {
     const nextValue = clampNumber(state.story3d[axis], min, max);
     state.story3d[axis] = nextValue;
     control.value = String(nextValue);
+    updateStoryControlTrackProgress(control);
   });
 }
 
@@ -1540,6 +1565,7 @@ function setupStory3dPreview() {
     control.addEventListener('input', () => {
       const axis = control.dataset.storyControl;
       state.story3d[axis] = Number(control.value);
+      updateStoryControlTrackProgress(control);
       updateStory3dPreview();
     });
   });

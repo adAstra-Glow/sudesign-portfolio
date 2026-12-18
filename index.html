@@ -6,7 +6,13 @@
     <title>Su'Design Portfolio</title>
     <meta
       name="description"
-      content="A single-page portfolio homepage."
+      content="A single-page portfolio homepage inspired by premium editorial ecommerce motion design."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
@@ -42,9 +48,6 @@
           <div class="shell hero__content">
             <p class="eyebrow" id="hero-eyebrow"></p>
             <p class="hero__copy" id="hero-copy"></p>
-            <div class="hero__actions">
-              <a class="primary-button" href="#showcase" id="hero-primary"></a>
-            </div>
           </div>
         </section>
 
@@ -57,7 +60,7 @@
         <section class="feature-cta section-theme-dark" id="story" data-theme="light">
           <div class="feature-cta__media" id="story-media" aria-hidden="true">
             <img class="feature-cta__image" id="story-image" src="./images/story_img/studio.webp" alt="" />
-            <button class="primary-button" id="story-button" type="button"></button>
+            <button class="view-more-button" id="story-button" type="button"></button>
           </div>
           <div class="shell feature-cta__content">
             <div class="story__heading">
@@ -70,6 +73,37 @@
               <p class="feature-cta__copy" id="story-copy"></p>
             </div>
             <div class="feature-cta__controls" aria-label="3D preview controls">
+              <button
+                class="ghost-button ghost-button--light feature-cta__reset"
+                id="story-reset"
+                type="button"
+                aria-label="重置"
+              >
+                <svg
+                  class="feature-cta__reset-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3 12a9 9 0 1 0 3-6.7L3 8"
+                  />
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3 3v5h5"
+                  />
+                </svg>
+              </button>
               <div class="feature-cta__control">
                 <label for="story-control-x">左 / 右</label>
                 <input
@@ -106,9 +140,6 @@
                   data-story-control="z"
                 />
               </div>
-              <button class="ghost-button ghost-button--light feature-cta__reset" id="story-reset" type="button">
-                重置
-              </button>
             </div>
           </div>
         </section>
@@ -130,7 +161,7 @@
             </div>
             <div class="subscription__visual" id="subscription-items"></div>
             <div class="subscription__actions">
-              <button class="primary-button" id="subscription-button" type="button"></button>
+              <button class="view-more-button" id="subscription-button" type="button"></button>
             </div>
           </div>
         </section>
@@ -142,7 +173,7 @@
               <h2 class="section-title section-title--wide" id="why-title"></h2>
               <p class="why__copy" id="why-copy"></p>
               <div class="why__button-row">
-                <button class="primary-button" id="why-button" type="button"></button>
+                <button class="view-more-button view-more-button--dark" id="why-button" type="button"></button>
               </div>
               <div class="why__chips" id="why-chips"></div>
             </div>
@@ -196,7 +227,7 @@
       <footer class="site-footer section-theme-dark reveal" id="footer" data-theme="dark">
         <div class="shell site-footer__inner">
           <div class="site-footer__intro">
-            <p class="eyebrow">UI&UX Design Portfolio</p>
+            <p class="eyebrow">UI/UX Design Portfolio</p>
             <h2 class="section-title site-footer__title">
               Thank you for visiting. Remember to contact me.
             </h2>
