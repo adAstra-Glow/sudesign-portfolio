@@ -20,6 +20,7 @@ const content = {
       accent: '#5c1fd5',
       titleAccent: '#FFFAC5',
       bg: '#5c1fd5',
+      folderColor: '#f0d2c8',
       title: '智能硬件XR visionpro',
       facts: [
         { label: '关键词', value: '# 智能硬件\n# 定义交互控件\n# UI&UX独立负责' }
@@ -41,6 +42,7 @@ const content = {
       accent: '#21008E',
       titleAccent: '#FFFAC5',
       bg: '#21008E',
+      folderColor: '#f0d2c8',
       title: '金融交易项目 PC端',
       facts: [
         { label: '关键词', value: '# PC桌面端\n# win&mac 双系统\n# 多模块多窗口' }
@@ -64,6 +66,7 @@ const content = {
       accent: '#414FFF',
       titleAccent: '#FFFAC5',
       bg: '#414FFF',
+      folderColor: '#f0d2c8',
       title: '海外版0到1 APP',
       facts: [
         { label: '关键词', value: '# 海外APP\n# 组件库搭建\n# 多语言适配' }
@@ -613,6 +616,7 @@ function renderNav() {
 
 function renderShowcase() {
   const PREVIEW_COUNT = 3;
+  const folderTabs = ['VISION PRO', 'PC', 'APP'];
 
   els.showcaseList.innerHTML = content.showcase
     .map((item, index) => {
@@ -640,15 +644,30 @@ function renderShowcase() {
         .join('');
 
       const previewImages = (item.drawerImages || []).slice(0, PREVIEW_COUNT);
+      const folderColor = /^#[0-9a-fA-F]{3,8}$/.test(item.folderColor || '')
+        ? item.folderColor
+        : '#f0d2c8';
       const thumbStack = previewImages.length
-        ? `<div class="showcase-thumbs" data-showcase-drawer="${index}">
+        ? `<div class="showcase-thumbs" data-showcase-drawer="${index}" style="--folder-color:${folderColor}">
             <div class="showcase-thumbs__stage">
-              ${previewImages
-                .map(
-                  (src, i) =>
-                    `<img class="showcase-thumbs__img" src="${src}" alt="" loading="lazy" decoding="async" style="--i:${i}" />`
-                )
-                .join('')}
+              <span class="showcase-folder__ground" aria-hidden="true"></span>
+              <div class="showcase-folder">
+                <div class="showcase-folder__sizer" aria-hidden="true"></div>
+                <div class="showcase-folder__back" aria-hidden="true"></div>
+                <div class="showcase-folder__pocket">
+                  <span class="showcase-folder__sheet showcase-folder__sheet--grid" aria-hidden="true"></span>
+                  <span class="showcase-folder__sheet showcase-folder__sheet--plain" aria-hidden="true"></span>
+                  ${previewImages
+                    .map(
+                      (src, peekIndex) =>
+                        `<img class="showcase-folder__peek" src="${src}" alt="" loading="lazy" decoding="async" data-peek="${peekIndex}" />`
+                    )
+                    .join('')}
+                </div>
+                <div class="showcase-folder__front">
+                  <span class="showcase-folder__tab">${folderTabs[index] || 'PROJECT'}</span>
+                </div>
+              </div>
             </div>
             <span class="showcase-thumbs__hint">+${(item.drawerImages || []).length} 张</span>
           </div>`
